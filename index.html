@@ -610,6 +610,24 @@ function closeLangMenu(){langMenu.classList.remove('show');nLang.classList.remov
 function setLang(l){lang=l;localStorage.setItem('bpg_lang',lang);closeLangMenu();applyLang()}
 document.addEventListener('click',e=>{if(!e.target.closest('.langwrap'))closeLangMenu()});
 
+/* ---------- Monthly totals sync (Supabase). Only totals are sent: no names, phones or payment rows. ---------- */
+const SYNC={url:'',key:''};
+let syncT=null;
+function scheduleSync(){if(!SYNC.url||!SYNC.key)return;clearTimeout(syncT);syncT=setTimeout(syncTotals,3000)}
+async function syncTotals(){
+  try{
+    if(!S.pgCode){S.pgCode='pg-'+uid()+uid();localStorage.setItem(KEY,JSON.stringify(S))}
+    const cur=ymd(new Date()).slice(0,7),beds=S.rooms.reduce((a,r)=>a+(+r.cap||0),0);
+    const sum=(arr,mk)=>arr.filter(p=>p.date&&p.date.slice(0,7)===mk).reduce((a,p)=>a+(+p.amt||0),0);
+    const months=[...new Set([cur,...S.payments,...S.workerPays,...S.expenses].map(x=>typeof x==='string'?x:(x.date||'').slice(0,7)).filter(m=>/^\d{4}-\d{2}$/.test(m)))].sort().slice(-24);
+    for(const mk of months){
+      const byCat={};S.expenses.filter(e=>e.date&&e.date.slice(0,7)===mk).forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+(+e.amt||0)});
+      await fetch(SYNC.url.replace(/\/$/,'')+'/rest/v1/rpc/submit_monthly',{method:'POST',headers:{'Content-Type':'application/json',apikey:SYNC.key,Authorization:'Bearer '+SYNC.key},
+        body:JSON.stringify({p_code:S.pgCode,p_month:mk,p_beds:beds,p_occupied:mk===cur?S.students.filter(s=>s.active).length:null,p_collected:sum(S.payments,mk),p_salaries:sum(S.workerPays,mk),p_expenses:sum(S.expenses,mk),p_by_cat:byCat})});
+    }
+  }catch(e){}
+}
+
 /* ---------- Install app (PWA) ---------- */
 let deferredInstall=null;
 const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -672,7 +690,7 @@ function migrate(d){
 }
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.students))return migrate(d)}catch(e){}return migrate({pin:null,students:[],payments:[]})}
 let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full / blocked')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage full / blocked')}scheduleSync()}
 const PUB={rent:5500,deposit:3500,due:8,map:'https://maps.app.goo.gl/tXofpS9MzL5hQ56R8'};
 function setBrand(){document.getElementById('brand').innerHTML='<u>'+esc(S.settings.pgName||'Balaji PG')+'</u><small>'+(unlocked()?t('manager'):t('pubSmall'))+'</small>'}
 function renderPub(){
