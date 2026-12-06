@@ -806,8 +806,8 @@ function openWorkerDetail(id){
       <button class="btn sm o" onclick="openWorker('${w.id}')">✏️ ${t('edit')}</button>
     </div>
     <h3 style="font-size:15px">${t('history')}</h3>
-    ${pays.length?pays.map(p=>`<div class="pay"><div><b>${inr(p.amt)}</b> <small>${esc(p.mode)}</small><br><small>${fmt(pd(p.date))}${p.note?' · '+esc(p.note):''}</small></div><button class="x" onclick="delWPay('${p.id}','${w.id}')">✕</button></div>`).join(''):`<div class="empty" style="padding:14px">${t('noPay')}</div>`}
-    <button class="btn o" style="width:100%;margin-top:14px" onclick="closeM('mDetail')">✕</button>`;
+    ${pays.length?pays.map(p=>`<div class="pay"><div><b>${inr(p.amt)}</b> <small>${esc(p.mode)}</small><br><small>${fmt(pd(p.date))}${p.note?' · '+esc(p.note):''}</small></div><button class="x" onclick="delWPay('${p.id}','${w.id}')">🗑</button></div>`).join(''):`<div class="empty" style="padding:14px">${t('noPay')}</div>`}
+    <button class="btn o" style="width:100%;margin-top:14px" onclick="closeM('mDetail')">${t('done')}</button>`;
   openM('mDetail');
 }
 function openWPay(id){
@@ -861,7 +861,7 @@ function openRoom(id){
   dBody.innerHTML=`<h3>${esc(roomLabel(r))} · ${ss.length}/${r.cap}</h3>
   <div class="row" style="margin:8px 0 12px;align-items:center"><div class="stepper"><small style="color:var(--mu)">${t('beds')}</small><button onclick="capRoom('${id}',-1,true)">−</button><b>${r.cap}</b><button onclick="capRoom('${id}',1,true)">＋</button></div><button class="btn sm" onclick="openStudent('','${id}')">＋ ${t('addHere')}</button></div>`+
   (ss.length?ss.map(s=>{const i=info(s);return `<div class="st" onclick="openDetail('${s.id}')"><div class="av">${esc(s.name.trim()[0]||'?').toUpperCase()}</div><div class="in"><b>${esc(s.name)}</b><small>${inr(rentNow(s))}/${t('month')}</small></div><div>${tagHtml(i.st)}</div></div>`}).join(''):`<div class="empty">${t('noStuRoom')}</div>`)+
-  `<button class="btn o" style="width:100%;margin-top:10px" onclick="closeM('mDetail')">✕</button>`;
+  `<button class="btn o" style="width:100%;margin-top:10px" onclick="closeM('mDetail')">${t('done')}</button>`;
   openM('mDetail');
 }
 function capRoom(id,d,reopen){
@@ -879,8 +879,8 @@ function renderRoomMgr(){
   mRoomsBody.innerHTML=S.floors.map((fn,fi)=>{
     const rs=S.rooms.filter(r=>r.floor===fi);
     return `<div class="card" style="padding:12px;margin-bottom:12px">
-      <div class="rrow" style="border:0;padding-top:0"><input value="${esc(fn)}" style="font-weight:700;flex:1" onchange="renFloor(${fi},this.value)"><button class="x" onclick="delFloor(${fi})">✕</button></div>`+
-      rs.map(r=>`<div class="rrow"><input value="${esc(r.name)}" style="flex:1;min-width:90px" onchange="renRoom('${r.id}',this.value)"><div class="stepper"><button onclick="capRoom('${r.id}',-1)">−</button><b>${r.cap}</b><button onclick="capRoom('${r.id}',1)">＋</button></div><small style="color:var(--mu)">${occ(r.id).length}/${r.cap}</small><select onchange="moveRoom('${r.id}',this.value)">${fo(r.floor)}</select><button class="x" onclick="delRoom('${r.id}')">✕</button></div>`).join('')+
+      <div class="rrow" style="border:0;padding-top:0"><input value="${esc(fn)}" style="font-weight:700;flex:1" onchange="renFloor(${fi},this.value)"><button class="x" onclick="delFloor(${fi})">🗑</button></div>`+
+      rs.map(r=>`<div class="rrow"><input value="${esc(r.name)}" style="flex:1;min-width:90px" onchange="renRoom('${r.id}',this.value)"><div class="stepper"><button onclick="capRoom('${r.id}',-1)">−</button><b>${r.cap}</b><button onclick="capRoom('${r.id}',1)">＋</button></div><small style="color:var(--mu)">${occ(r.id).length}/${r.cap}</small><select onchange="moveRoom('${r.id}',this.value)">${fo(r.floor)}</select><button class="x" onclick="delRoom('${r.id}')">🗑</button></div>`).join('')+
       `<button class="btn o sm" style="margin-top:10px" onclick="addRoom(${fi})">＋ ${t('addRoom')}</button></div>`}).join('')+
     `<button class="btn o sm" onclick="addFloor()">＋ ${t('addFloor')}</button>`;
 }
@@ -1032,8 +1032,8 @@ function openDetail(id){
       <button class="btn sm o" onclick="openStudent('${s.id}')">✏️ ${t('edit')}</button>
     </div>
     <h3 style="font-size:15px">${t('history')}</h3>
-    ${pays.length?pays.map(p=>`<div class="pay"><div><b>${inr(p.amt)}</b> <small>${esc(p.mode)}</small><br><small>${fmt(pd(p.date))}${p.note?' · '+esc(p.note):''}</small></div><button class="x" onclick="delPay('${p.id}','${s.id}')">✕</button></div>`).join(''):`<div class="empty" style="padding:14px">${t('noPay')}</div>`}
-    <button class="btn o" style="width:100%;margin-top:14px" onclick="closeM('mDetail')">✕</button>`;
+    ${pays.length?pays.map(p=>`<div class="pay"><div><b>${inr(p.amt)}</b> <small>${esc(p.mode)}</small><br><small>${fmt(pd(p.date))}${p.note?' · '+esc(p.note):''}</small></div><button class="x" onclick="delPay('${p.id}','${s.id}')">🗑</button></div>`).join(''):`<div class="empty" style="padding:14px">${t('noPay')}</div>`}
+    <button class="btn o" style="width:100%;margin-top:14px" onclick="closeM('mDetail')">${t('done')}</button>`;
   openM('mDetail');
 }
 function remind(id,w){
@@ -1064,7 +1064,7 @@ function renderRemind(){
 function remindRow(id,w){remind(id,w);sentIds.add(id);const e=document.getElementById('rr_'+id);if(e)e.textContent='✓ '+t('sent')}
 function openRemindAll(){
   const rows=S.students.filter(s=>s.active).map(s=>({s,i:info(s)})).filter(r=>r.i.st==='over');
-  dBody.innerHTML=`<h3>${t('remH')}</h3><div style="margin-top:10px">`+rows.map(({s,i})=>`<div class="st" style="cursor:default"><div class="av">${esc(s.name.trim()[0]||'?').toUpperCase()}</div><div class="in"><b>${esc(s.name)}</b><small>${esc(roomText(s.room))} · ${inr(i.bal)}</small></div><button class="btn wa sm" id="rb_${s.id}" onclick="remindMark('${s.id}')">💬 ${t('remind')}</button></div>`).join('')+`</div><button class="btn o" style="width:100%;margin-top:10px" onclick="closeM('mDetail')">✕</button>`;
+  dBody.innerHTML=`<h3>${t('remH')}</h3><div style="margin-top:10px">`+rows.map(({s,i})=>`<div class="st" style="cursor:default"><div class="av">${esc(s.name.trim()[0]||'?').toUpperCase()}</div><div class="in"><b>${esc(s.name)}</b><small>${esc(roomText(s.room))} · ${inr(i.bal)}</small></div><button class="btn wa sm" id="rb_${s.id}" onclick="remindMark('${s.id}')">💬 ${t('remind')}</button></div>`).join('')+`</div><button class="btn o" style="width:100%;margin-top:10px" onclick="closeM('mDetail')">${t('done')}</button>`;
   openM('mDetail');
 }
 function remindMark(id){remind(id);const b=document.getElementById('rb_'+id);if(b){b.textContent='✓ '+t('sent');b.classList.add('o')}}
