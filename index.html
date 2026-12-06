@@ -258,6 +258,7 @@ body.locked #nLock{display:none}
       <div id="acctHome">
         <div class="tiles">
           <button class="tile" style="grid-column:span 2" onclick="openAcct('sum')"><span class="ic">📊</span><b data-i="acSum">Summary</b><small data-i="acSumS">Collected, balance, overdue</small></button>
+          <button class="tile" style="grid-column:span 2" onclick="openAcct('exp')"><span class="ic">🧾</span><b data-i="acExp">Expenses</b><small data-i="acExpS">Grocery, bills, repairs</small></button>
           <button class="tile" onclick="openAcct('pgd')"><span class="ic">🏠</span><b data-i="acPG">PG details</b><small data-i="acPGs">Name, rent, deposit, due day</small></button>
           <button class="tile" onclick="openAcct('rem')"><span class="ic">💬</span><b data-i="acRem">Remind a resident</b><small data-i="acRemS">Pick one, send on WhatsApp</small></button>
           <button class="tile" onclick="openAcct('msg')"><span class="ic">✉️</span><b data-i="acMsg">Reminder message</b><small data-i="acMsgS">Edit the WhatsApp text</small></button>
@@ -278,7 +279,26 @@ body.locked #nLock{display:none}
         <div class="stat"><small data-i="sCol">Collected this month</small><b id="sMonth">₹0</b></div>
         <div class="stat"><small data-i="sBal">Total balance</small><b id="sBal">₹0</b></div>
         <div class="stat" style="grid-column:span 2"><small data-i="sOver">Overdue</small><b id="sOver">0</b></div>
+        <div class="stat"><small data-i="sSal">Salaries paid</small><b id="sSal">₹0</b></div>
+        <div class="stat"><small data-i="sExp">Expenses</small><b id="sExp">₹0</b></div>
+        <div class="stat" style="grid-column:span 2"><small data-i="sNet">Net profit this month</small><b id="sNet">₹0</b><small data-i="sNetN" style="display:block;margin-top:4px">Collected − salaries − expenses</small></div>
           </div>
+        </div>
+
+        <div class="card apage hide" id="ap_exp">
+          <h2 data-i="expH">Expense tracker</h2>
+          <div class="row">
+            <div><label data-i="expCat">Category</label>
+              <select id="eCat"><option value="gro" data-i="cGro">Grocery</option><option value="ele" data-i="cEle">Electricity</option><option value="wat" data-i="cWat">Water</option><option value="gas" data-i="cGas">Gas</option><option value="rep" data-i="cRep">Repairs</option><option value="net" data-i="cNet">Internet</option><option value="oth" data-i="cOth">Other</option></select></div>
+            <div><label data-i="lAmt">Amount (₹)</label><input id="eAmt" type="number" inputmode="numeric"></div>
+          </div>
+          <div class="row">
+            <div><label data-i="lDate">Date</label><input id="eDate" type="date"></div>
+            <div><label data-i="lNote">Notes</label><input id="eNote"></div>
+          </div>
+          <button class="btn" style="width:100%;margin-top:12px" onclick="saveExp()" data-i="expAdd">Add expense</button>
+          <h3 style="margin:18px 0 6px"><span data-i="expMonth">This month</span>: <b id="eTotal">₹0</b></h3>
+          <div id="eList"></div>
         </div>
 
         <div class="card apage hide" id="ap_pgd">
@@ -509,7 +529,7 @@ confirmDel:'Delete this resident and all payments?',confirmPay:'Delete this paym
 rooms:'Rooms',students:'Residents',full:'Full',free:'free',beds:'Beds',noStuRoom:'No residents in this room.',addHere:'Add resident here',selectRoom:'Select room',depPaid:'deposit received',depNot:'deposit not received',
 setH:'Settings',sName:'PG name',sRentD:'Default monthly rent (₹)',sDepD:'Default deposit (₹)',sDayD:'Default: pay rent on or before (day of month)',sBedsD:'Beds in a new room',sMsg:'WhatsApp reminder message',sMsgN:'Use {name} {amount} {due} {pg} in the message.',resetMsg:'Reset message',
 bulkH:'Change rent for everyone',bulkN:'Applies to all residents currently staying. Past months keep the old rent.',newRent:'New rent (₹)',applyFrom:'Applies from',thisMonth:'This month',nextMonth:'Next month',apply:'Apply',bulkDone:'Rent updated',
-roomsH:'Rooms & beds',roomsN:'Rename rooms, change number of beds, move rooms between floors, add or remove rooms and floors.',editRooms:'Edit rooms & beds',addRoom:'Add room',addFloor:'Add floor',moveFirst:'Move the residents out of this room first',confirmRoom:'Delete this room?',confirmFloor:'Delete this floor?',rmRoomsFirst:'Remove the rooms on this floor first',capLow:'Beds cannot be fewer than residents in the room',done:'Done',
+roomsH:'Rooms & beds',roomsN:'Rename rooms, change number of beds, move rooms between floors, add or remove rooms and floors.',editRooms:'Edit rooms & beds',addRoom:'Add room',addFloor:'Add floor',moveFirst:'Move the residents out of this room first',confirmRoom:'Delete this room?',confirmFloor:'Delete this floor?',rmRoomsFirst:'Remove the rooms on this floor first',capLow:'Beds cannot be fewer than residents in the room',done:'Done',acExp:'Expenses',acExpS:'Grocery, bills, repairs',expH:'Expense tracker',expCat:'Category',cGro:'Grocery',cEle:'Electricity',cWat:'Water',cGas:'Gas',cRep:'Repairs',cNet:'Internet',cOth:'Other',expAdd:'Add expense',expMonth:'This month',expNone:'No expenses yet.',sSal:'Salaries paid',sExp:'Expenses',sNet:'Net profit this month',sNetN:'Collected − salaries − expenses',
 pinH:'PIN',changePin:'Change PIN',newPin:'Enter new 4-digit PIN',from:'from'},
 kn:{delBtn:'ಅಳಿಸಿ',acSum:'ಸಾರಾಂಶ',acSumS:'ಸಂಗ್ರಹ, ಬಾಕಿ, ತಡವಾದವರು',acPG:'ಪಿಜಿ ವಿವರ',acPGs:'ಹೆಸರು, ಬಾಡಿಗೆ, ಡೆಪಾಸಿಟ್, ಕೊನೆ ದಿನ',acRem:'ನಿವಾಸಿಗೆ ನೆನಪಿಸಿ',acRemS:'ಒಬ್ಬರನ್ನು ಆರಿಸಿ, WhatsApp ಕಳುಹಿಸಿ',acMsg:'ನೆನಪಿನ ಸಂದೇಶ',acMsgS:'WhatsApp ಪಠ್ಯ ಬದಲಿಸಿ',acNotS:'PG ಗ್ರೂಪ್‌ನಲ್ಲಿ ಹಂಚಿ',acBulk:'ಬಾಡಿಗೆ ಬದಲಿಸಿ',acBulkS:'ಎಲ್ಲಾ ನಿವಾಸಿಗಳಿಗೆ',acRoomsS:'ಹೆಸರು, ಸೇರಿಸಿ, ತೆಗೆಯಿರಿ',acBkS:'ಡೌನ್‌ಲೋಡ್ / ಮರುಸ್ಥಾಪನೆ',acPinS:'4 ಅಂಕಿಯ ಪಿನ್ ಬದಲಿಸಿ',back:'ಹಿಂದೆ',remPick:'ಆ ನಿವಾಸಿಗೆ ಮಾತ್ರ WhatsApp ನೆನಪು ಕಳುಹಿಸಲು ಅವರನ್ನು ಒತ್ತಿ.',alOver:'{n} ತಡವಾಗಿದೆ · {amt} ಬಾಕಿ',alSoon:'{n} ನಿವಾಸಿಗಳ ಬಾಡಿಗೆ ಬಾಕಿ ಬರಲಿದೆ',alOk:'ಎಲ್ಲಾ ಬಾಡಿಗೆ ಪಾವತಿಯಾಗಿದೆ ✓',remAll:'ಎಲ್ಲರಿಗೂ ನೆನಪಿಸಿ',remH:'ತಡವಾದವರಿಗೆ ನೆನಪಿಸಿ',sent:'ಕಳುಹಿಸಲಾಗಿದೆ',noNum:'ಫೋನ್ ಸಂಖ್ಯೆ ಇಲ್ಲ',ntH:'ಸೂಚನೆ ಕಳುಹಿಸಿ',ntN:'ಸೂಚನೆ ಬರೆಯಿರಿ (ನೀರು ಇಲ್ಲ, ಬಾಡಿಗೆ ಕೊನೆ ದಿನ ಇತ್ಯಾದಿ) ಮತ್ತು PG WhatsApp ಗ್ರೂಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.',ntPh:'ಇಲ್ಲಿ ಸೂಚನೆ ಬರೆಯಿರಿ…',ntBtn:'WhatsApp ನಲ್ಲಿ ಹಂಚಿ',ntEmpty:'ಮೊದಲು ಸೂಚನೆ ಬರೆಯಿರಿ',pubDue:'ಬಾಡಿಗೆ ಪಾವತಿ',pubDueV:'ಪ್ರತಿ ತಿಂಗಳ {d}ನೇ ತಾರೀಖಿನೊಳಗೆ',shareMsg:'ಶ್ರೀ ಬಾಲಾಜಿ ಪಿಜಿ ಫಾರ್ ಬಾಯ್ಸ್ – ಬಳ್ಳಾರಿ RYMEC ಕಾಲೇಜ್ ಹತ್ತಿರ. ಊಟ, ವೈ-ಫೈ, CCTV, ಪಾರ್ಕಿಂಗ್ ಇನ್ನಷ್ಟು. ಕರೆ: 9353468469, 8105416569',lPar2:'ಪೋಷಕರ ಫೋನ್ 2',home:'ಮುಖ್ಯ',add:'ಸೇರಿಸಿ',account:'ಖಾತೆ',dues:'ಬಾಕಿ',recent:'ಇತ್ತೀಚಿನ ಪಾವತಿಗಳು',navRooms:'ಕೊಠಡಿ',navPay:'ಪಾವತಿ',change:'ಬದಲಿಸಿ',workers:'ಕೆಲಸಗಾರರು',addWorker:'ಕೆಲಸಗಾರ ಸೇರಿಸಿ',wName:'ಕೆಲಸಗಾರರ ಹೆಸರು',wRole:'ಕೆಲಸ',wSalary:'ತಿಂಗಳ ಸಂಬಳ (₹)',wCustom:'ಕೆಲಸದ ಹೆಸರು ಬರೆಯಿರಿ',paySalary:'ಸಂಬಳ ಕೊಡಿ',wPaidM:'ಈ ತಿಂಗಳು ಕೊಟ್ಟಿದ್ದು',wPend:'ಬಾಕಿ',noWorkers:'ಇನ್ನೂ ಕೆಲಸಗಾರರಿಲ್ಲ. ಕೆಲಸಗಾರ ಸೇರಿಸಿ ಒತ್ತಿ.',rCook:'ಅಡುಗೆಯವರು',rClean:'ಸ್ವಚ್ಛತೆ',rSec:'ಸೆಕ್ಯುರಿಟಿ',rHelp:'ಸಹಾಯಕ',rCustom:'ಇತರೆ (ಹೆಸರು ಬರೆಯಿರಿ)',wConfirmDel:'ಈ ಕೆಲಸಗಾರ ಮತ್ತು ಎಲ್ಲಾ ಸಂಬಳ ದಾಖಲೆ ಅಳಿಸಬೇಕೆ?',wSalNote:'ಉದಾ: ಡಿಸೆಂಬರ್ ಸಂಬಳ',pubSmall:'ಹುಡುಗರ PG · RYMEC ಹತ್ತಿರ, ಬಳ್ಳಾರಿ',pubTag:'ಬಳ್ಳಾರಿ RYMEC ಕಾಲೇಜ್ ಹತ್ತಿರದ ಹುಡುಗರ PG',pubMap:'ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',pubRent:'ತಿಂಗಳ ಬಾಡಿಗೆ ಇಂದ',pubFacH:'ಸೌಲಭ್ಯಗಳು',pubLocH:'ಸ್ಥಳ',pubLocT:'ಬಳ್ಳಾರಿಯ RYMEC ಕಾಲೇಜ್ ಹತ್ತಿರ. ದಾರಿ ತಿಳಿಯಲು ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿ.',fac1:'ಶುಚಿಯಾದ ಮನೆಯೂಟ',fac2:'ಮೆಸ್ – ಸಸ್ಯಾಹಾರ ಮತ್ತು ಮಾಂಸಾಹಾರ',fac3:'RO ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು',fac4:'ಊಟದ ಹಾಲ್',fac5:'ಬಿಸಿ ನೀರು',fac6:'ಹೌಸ್‌ಕೀಪಿಂಗ್ (ಸ್ವಚ್ಛತೆ)',fac7:'ಇನ್ವರ್ಟರ್',fac8:'ಹೈ ಸ್ಪೀಡ್ ವೈ-ಫೈ',fac9:'24 ಗಂಟೆ CCTV ಕಣ್ಗಾವಲು',fac10:'ಭದ್ರತೆ ಮತ್ತು ಪಾರ್ಕಿಂಗ್',fac11:'ದ್ವಿಚಕ್ರ ವಾಹನ ಪಾರ್ಕಿಂಗ್',manager:'ನಿರ್ವಹಣೆ',ok:'ಸರಿ',
 sStu:'ನಿವಾಸಿಗಳು',sCol:'ಈ ತಿಂಗಳ ಸಂಗ್ರಹ',sBal:'ಒಟ್ಟು ಬಾಕಿ',sOver:'ತಡವಾದವರು',sFree:'ಖಾಲಿ ಹಾಸಿಗೆ',more:'ಇನ್ನಷ್ಟು',search:'ಹೆಸರು / ಕೊಠಡಿ ಹುಡುಕಿ',
@@ -525,7 +545,7 @@ confirmDel:'ಈ ನಿವಾಸಿ ಮತ್ತು ಎಲ್ಲಾ ಪಾವತ�
 rooms:'ಕೊಠಡಿಗಳು',students:'ನಿವಾಸಿಗಳು',full:'ತುಂಬಿದೆ',free:'ಖಾಲಿ',beds:'ಹಾಸಿಗೆ',noStuRoom:'ಈ ಕೊಠಡಿಯಲ್ಲಿ ಯಾರೂ ಇಲ್ಲ.',addHere:'ಇಲ್ಲಿ ಸೇರಿಸಿ',selectRoom:'ಕೊಠಡಿ ಆಯ್ಕೆ',depPaid:'ಡೆಪಾಸಿಟ್ ಬಂದಿದೆ',depNot:'ಡೆಪಾಸಿಟ್ ಬಂದಿಲ್ಲ',
 setH:'ಸೆಟ್ಟಿಂಗ್ಸ್',sName:'PG ಹೆಸರು',sRentD:'ಸಾಮಾನ್ಯ ತಿಂಗಳ ಬಾಡಿಗೆ (₹)',sDepD:'ಸಾಮಾನ್ಯ ಡೆಪಾಸಿಟ್ (₹)',sDayD:'ಸಾಮಾನ್ಯ ಕೊನೆ ದಿನ',sBedsD:'ಹೊಸ ಕೊಠಡಿಯಲ್ಲಿ ಹಾಸಿಗೆ',sMsg:'WhatsApp ನೆನಪಿನ ಸಂದೇಶ',sMsgN:'ಸಂದೇಶದಲ್ಲಿ {name} {amount} {due} {pg} ಬಳಸಿ.',resetMsg:'ಸಂದೇಶ ಮರುಹೊಂದಿಸಿ',
 bulkH:'ಎಲ್ಲರ ಬಾಡಿಗೆ ಬದಲಿಸಿ',bulkN:'ಈಗ ಇರುವ ಎಲ್ಲ ನಿವಾಸಿಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ. ಹಿಂದಿನ ತಿಂಗಳ ಬಾಡಿಗೆ ಹಾಗೇ ಇರುತ್ತದೆ.',newRent:'ಹೊಸ ಬಾಡಿಗೆ (₹)',applyFrom:'ಯಾವಾಗಿನಿಂದ',thisMonth:'ಈ ತಿಂಗಳಿಂದ',nextMonth:'ಮುಂದಿನ ತಿಂಗಳಿಂದ',apply:'ಅನ್ವಯಿಸಿ',bulkDone:'ಬಾಡಿಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ',
-roomsH:'ಕೊಠಡಿ ಮತ್ತು ಹಾಸಿಗೆ',roomsN:'ಕೊಠಡಿ ಹೆಸರು, ಹಾಸಿಗೆ ಸಂಖ್ಯೆ ಬದಲಿಸಿ; ಮಹಡಿ ಬದಲಿಸಿ; ಕೊಠಡಿ ಅಥವಾ ಮಹಡಿ ಸೇರಿಸಿ / ತೆಗೆಯಿರಿ.',editRooms:'ಕೊಠಡಿ / ಹಾಸಿಗೆ ಬದಲಿಸಿ',addRoom:'ಕೊಠಡಿ ಸೇರಿಸಿ',addFloor:'ಮಹಡಿ ಸೇರಿಸಿ',moveFirst:'ಮೊದಲು ಈ ಕೊಠಡಿಯ ನಿವಾಸಿಗಳನ್ನು ಬೇರೆ ಕೊಠಡಿಗೆ ಸರಿಸಿ',confirmRoom:'ಈ ಕೊಠಡಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',confirmFloor:'ಈ ಮಹಡಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',rmRoomsFirst:'ಮೊದಲು ಈ ಮಹಡಿಯ ಕೊಠಡಿಗಳನ್ನು ತೆಗೆಯಿರಿ',capLow:'ಕೊಠಡಿಯಲ್ಲಿರುವ ನಿವಾಸಿಗಳಿಗಿಂತ ಕಡಿಮೆ ಹಾಸಿಗೆ ಇಡಲಾಗದು',done:'ಮುಗಿಯಿತು',
+roomsH:'ಕೊಠಡಿ ಮತ್ತು ಹಾಸಿಗೆ',roomsN:'ಕೊಠಡಿ ಹೆಸರು, ಹಾಸಿಗೆ ಸಂಖ್ಯೆ ಬದಲಿಸಿ; ಮಹಡಿ ಬದಲಿಸಿ; ಕೊಠಡಿ ಅಥವಾ ಮಹಡಿ ಸೇರಿಸಿ / ತೆಗೆಯಿರಿ.',editRooms:'ಕೊಠಡಿ / ಹಾಸಿಗೆ ಬದಲಿಸಿ',addRoom:'ಕೊಠಡಿ ಸೇರಿಸಿ',addFloor:'ಮಹಡಿ ಸೇರಿಸಿ',moveFirst:'ಮೊದಲು ಈ ಕೊಠಡಿಯ ನಿವಾಸಿಗಳನ್ನು ಬೇರೆ ಕೊಠಡಿಗೆ ಸರಿಸಿ',confirmRoom:'ಈ ಕೊಠಡಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',confirmFloor:'ಈ ಮಹಡಿಯನ್ನು ಅಳಿಸಬೇಕೆ?',rmRoomsFirst:'ಮೊದಲು ಈ ಮಹಡಿಯ ಕೊಠಡಿಗಳನ್ನು ತೆಗೆಯಿರಿ',capLow:'ಕೊಠಡಿಯಲ್ಲಿರುವ ನಿವಾಸಿಗಳಿಗಿಂತ ಕಡಿಮೆ ಹಾಸಿಗೆ ಇಡಲಾಗದು',done:'ಮುಗಿಯಿತು',acExp:'ವೆಚ್ಚಗಳು',acExpS:'ದಿನಸಿ, ಬಿಲ್, ದುರಸ್ತಿ',expH:'ವೆಚ್ಚ ಲೆಕ್ಕ',expCat:'ವರ್ಗ',cGro:'ದಿನಸಿ',cEle:'ವಿದ್ಯುತ್',cWat:'ನೀರು',cGas:'ಗ್ಯಾಸ್',cRep:'ದುರಸ್ತಿ',cNet:'ಇಂಟರ್ನೆಟ್',cOth:'ಇತರೆ',expAdd:'ವೆಚ್ಚ ಸೇರಿಸಿ',expMonth:'ಈ ತಿಂಗಳು',expNone:'ಇನ್ನೂ ವೆಚ್ಚಗಳಿಲ್ಲ.',sSal:'ನೀಡಿದ ಸಂಬಳ',sExp:'ವೆಚ್ಚಗಳು',sNet:'ಈ ತಿಂಗಳ ನಿವ್ವಳ ಲಾಭ',sNetN:'ಸಂಗ್ರಹ − ಸಂಬಳ − ವೆಚ್ಚ',
 pinH:'ಪಿನ್',changePin:'ಪಿನ್ ಬದಲಿಸಿ',newPin:'ಹೊಸ 4 ಅಂಕಿಯ ಪಿನ್ ಹಾಕಿ',from:'ಇಂದ'},
 te:{delBtn:'తొలగించు',acSum:'సారాంశం',acSumS:'వసూలు, బకాయి, ఆలస్యం',acPG:'PG వివరాలు',acPGs:'పేరు, అద్దె, డిపాజిట్, గడువు తేదీ',acRem:'నివాసికి గుర్తుచేయి',acRemS:'ఒకరిని ఎంచుకుని WhatsApp పంపండి',acMsg:'గుర్తుచేసే సందేశం',acMsgS:'WhatsApp టెక్స్ట్ మార్చండి',acNotS:'PG గ్రూప్‌లో షేర్ చేయండి',acBulk:'అద్దె మార్చండి',acBulkS:'అందరు నివాసితులకు',acRoomsS:'పేరు మార్చు, చేర్చు, తొలగించు',acBkS:'డౌన్‌లోడ్ / పునరుద్ధరణ',acPinS:'4 అంకెల పిన్ మార్చండి',back:'వెనక్కి',remPick:'ఆ నివాసికి మాత్రమే WhatsApp గుర్తుచేయడానికి వారిని నొక్కండి.',alOver:'{n} ఆలస్యం · {amt} బకాయి',alSoon:'{n} మంది నివాసితుల అద్దె త్వరలో గడువు',alOk:'అన్ని అద్దెలు చెల్లించారు ✓',remAll:'అందరికీ గుర్తుచేయి',remH:'ఆలస్యమైనవారికి గుర్తుచేయి',sent:'పంపబడింది',noNum:'ఫోన్ నంబర్ లేదు',ntH:'నోటీసు పంపండి',ntN:'నోటీసు రాయండి (నీటి సరఫరా లేదు, అద్దె గడువు మొదలైనవి) మరియు PG WhatsApp గ్రూప్‌లో షేర్ చేయండి.',ntPh:'ఇక్కడ నోటీసు రాయండి…',ntBtn:'WhatsApp లో షేర్ చేయి',ntEmpty:'ముందు నోటీసు రాయండి',pubDue:'అద్దె చెల్లింపు',pubDueV:'ప్రతి నెల {d}వ తేదీలోపు',shareMsg:'శ్రీ బాలాజీ పిజి ఫర్ బాయ్స్ – బళ్ళారి RYMEC కళాశాల దగ్గర. భోజనం, వై-ఫై, CCTV, పార్కింగ్ ఇంకా మరెన్నో. కాల్: 9353468469, 8105416569',
 lPar2:'తల్లిదండ్రుల ఫోన్ 2',home:'హోమ్',add:'చేర్చు',account:'ఖాతా',dues:'బకాయి',recent:'ఇటీవలి చెల్లింపులు',navRooms:'గదులు',navPay:'చెల్లింపులు',change:'మార్చు',workers:'పనివారు',addWorker:'పనివారిని చేర్చు',wName:'పనివారి పేరు',wRole:'పని',wSalary:'నెల జీతం (₹)',wCustom:'పని పేరు రాయండి',paySalary:'జీతం ఇవ్వండి',wPaidM:'ఈ నెల ఇచ్చింది',wPend:'బకాయి',noWorkers:'ఇంకా పనివారు లేరు. పనివారిని చేర్చు నొక్కండి.',rCook:'వంటవారు',rClean:'శుభ్రత',rSec:'సెక్యూరిటీ',rHelp:'సహాయకుడు',rCustom:'ఇతర (పేరు రాయండి)',wConfirmDel:'ఈ పనివారిని మరియు అన్ని జీతం రికార్డులను తొలగించాలా?',wSalNote:'ఉదా: డిసెంబర్ జీతం',
@@ -544,7 +564,7 @@ confirmDel:'ఈ నివాసిని మరియు అన్ని చె�
 rooms:'గదులు',students:'నివాసితులు',full:'నిండింది',free:'ఖాళీ',beds:'బెడ్లు',noStuRoom:'ఈ గదిలో ఎవరూ లేరు.',addHere:'ఇక్కడ చేర్చండి',selectRoom:'గదిని ఎంచుకోండి',depPaid:'డిపాజిట్ అందింది',depNot:'డిపాజిట్ అందలేదు',
 setH:'సెట్టింగ్స్',sName:'PG పేరు',sRentD:'సాధారణ నెల అద్దె (₹)',sDepD:'సాధారణ డిపాజిట్ (₹)',sDayD:'సాధారణ గడువు తేదీ',sBedsD:'కొత్త గదిలో బెడ్లు',sMsg:'WhatsApp గుర్తుచేసే సందేశం',sMsgN:'సందేశంలో {name} {amount} {due} {pg} వాడండి.',resetMsg:'సందేశాన్ని రీసెట్ చేయి',
 bulkH:'అందరి అద్దె మార్చండి',bulkN:'ప్రస్తుతం ఉంటున్న అందరికీ వర్తిస్తుంది. గత నెలల అద్దె అలాగే ఉంటుంది.',newRent:'కొత్త అద్దె (₹)',applyFrom:'ఎప్పటి నుండి',thisMonth:'ఈ నెల నుండి',nextMonth:'వచ్చే నెల నుండి',apply:'వర్తింపజేయి',bulkDone:'అద్దె మార్చబడింది',
-roomsH:'గదులు & బెడ్లు',roomsN:'గదుల పేర్లు, బెడ్ల సంఖ్య మార్చండి; గదులను అంతస్తుల మధ్య మార్చండి; గదులు లేదా అంతస్తులను చేర్చండి / తొలగించండి.',editRooms:'గదులు / బెడ్లు మార్చండి',addRoom:'గదిని చేర్చు',addFloor:'అంతస్తును చేర్చు',moveFirst:'ముందుగా ఈ గదిలోని నివాసితులను తరలించండి',confirmRoom:'ఈ గదిని తొలగించాలా?',confirmFloor:'ఈ అంతస్తును తొలగించాలా?',rmRoomsFirst:'ముందుగా ఈ అంతస్తులోని గదులను తొలగించండి',capLow:'గదిలోని నివాసితుల కంటే బెడ్లు తక్కువ ఉండకూడదు',done:'పూర్తయింది',
+roomsH:'గదులు & బెడ్లు',roomsN:'గదుల పేర్లు, బెడ్ల సంఖ్య మార్చండి; గదులను అంతస్తుల మధ్య మార్చండి; గదులు లేదా అంతస్తులను చేర్చండి / తొలగించండి.',editRooms:'గదులు / బెడ్లు మార్చండి',addRoom:'గదిని చేర్చు',addFloor:'అంతస్తును చేర్చు',moveFirst:'ముందుగా ఈ గదిలోని నివాసితులను తరలించండి',confirmRoom:'ఈ గదిని తొలగించాలా?',confirmFloor:'ఈ అంతస్తును తొలగించాలా?',rmRoomsFirst:'ముందుగా ఈ అంతస్తులోని గదులను తొలగించండి',capLow:'గదిలోని నివాసితుల కంటే బెడ్లు తక్కువ ఉండకూడదు',done:'పూర్తయింది',acExp:'ఖర్చులు',acExpS:'కిరాణా, బిల్లులు, మరమ్మతులు',expH:'ఖర్చుల లెక్క',expCat:'వర్గం',cGro:'కిరాణా',cEle:'విద్యుత్',cWat:'నీరు',cGas:'గ్యాస్',cRep:'మరమ్మతులు',cNet:'ఇంటర్నెట్',cOth:'ఇతరాలు',expAdd:'ఖర్చు చేర్చు',expMonth:'ఈ నెల',expNone:'ఇంకా ఖర్చులు లేవు.',sSal:'ఇచ్చిన జీతాలు',sExp:'ఖర్చులు',sNet:'ఈ నెల నికర లాభం',sNetN:'వసూలు − జీతాలు − ఖర్చులు',
 pinH:'పిన్',changePin:'పిన్ మార్చు',newPin:'కొత్త 4 అంకెల పిన్ ఇవ్వండి',from:'నుండి'}
 };
 let lang=localStorage.getItem('bpg_lang')||'en';if(!T[lang])lang='en';
@@ -597,6 +617,7 @@ function migrate(d){
   d.students=Array.isArray(d.students)?d.students:[];
   d.workers=Array.isArray(d.workers)?d.workers:[];
   d.workerPays=Array.isArray(d.workerPays)?d.workerPays:[];
+  d.expenses=Array.isArray(d.expenses)?d.expenses:[];
   if(!d.v||d.v<2){
     const idMap={G1:'gf1',G2:'gf2'};
     for(let i=1;i<=8;i++){idMap['10'+i]='r'+i;idMap['20'+i]='r'+(8+i)}
@@ -714,7 +735,7 @@ let filter='all',view='home';
 function renderAll(){
   closeM('mLogin');document.body.classList.remove('locked');
   document.getElementById('dash').classList.remove('hide');
-  setBrand();renderStats();renderViews();renderChips();renderList();renderRooms();renderWorkers();renderSettings();renderRemind();
+  setBrand();renderStats();renderViews();renderChips();renderList();renderRooms();renderWorkers();renderSettings();renderRemind();renderExp();
 }
 function renderStats(){
   const act=S.students.filter(s=>s.active);
@@ -726,6 +747,9 @@ function renderStats(){
     :soon?`<div class="alertb amb"><span>⏳ ${t('alSoon').split('{n}').join(soon)}</span></div>`
     :act.length?`<div class="alertb grn"><span>${t('alOk')}</span></div>`:'';
   sCount.textContent=act.length;sFree.textContent=Math.max(0,S.rooms.reduce((a,r)=>a+r.cap,0)-act.length);sMonth.textContent=inr(coll);sBal.textContent=inr(bal);sOver.textContent=over;
+  const sal=S.workerPays.filter(p=>p.date&&p.date.slice(0,7)===mk).reduce((a,p)=>a+(+p.amt||0),0);
+  const ex=S.expenses.filter(p=>p.date&&p.date.slice(0,7)===mk).reduce((a,p)=>a+(+p.amt||0),0);
+  sSal.textContent=inr(sal);sExp.textContent=inr(ex);sNet.textContent=inr(coll-sal-ex);sNet.style.color=(coll-sal-ex)<0?'var(--red)':'';
 }
 const IC={
 home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
@@ -1047,10 +1071,24 @@ function remind(id,w){
 }
 
 const sentIds=new Set();
+function renderExp(){
+  if(!window.eList)return;
+  const mk=ymd(new Date()).slice(0,7);
+  const rows=S.expenses.filter(e=>e.date&&e.date.slice(0,7)===mk).sort((a,b)=>b.date.localeCompare(a.date));
+  eTotal.textContent=inr(rows.reduce((a,e)=>a+(+e.amt||0),0));
+  eList.innerHTML=rows.length?rows.map(e=>`<div class="pay"><div><b>${inr(e.amt)}</b> <small>${t('c'+e.cat[0].toUpperCase()+e.cat.slice(1,3))}</small><br><small>${fmt(pd(e.date))}${e.note?' · '+esc(e.note):''}</small></div><button class="x" onclick="delExp('${e.id}')">🗑</button></div>`).join(''):`<div class="empty" style="padding:14px">${t('expNone')}</div>`;
+}
+function saveExp(){
+  const amt=+eAmt.value;if(!amt||amt<=0){toast(t('nameReq'));return}
+  S.expenses.push({id:uid(),cat:eCat.value,amt,date:eDate.value||ymd(new Date()),note:eNote.value.trim()});
+  eAmt.value='';eNote.value='';save();renderAll();toast(t('saved'));
+}
+function delExp(id){askConfirm(t('confirmPay'),()=>{S.expenses=S.expenses.filter(e=>e.id!==id);save();renderAll()})}
 function openAcct(p){
   acctHome.classList.toggle('hide',!!p);acctPage.classList.toggle('hide',!p);
   document.querySelectorAll('.apage').forEach(e=>e.classList.toggle('hide',e.id!=='ap_'+p));
   if(p==='rem')renderRemind();
+  if(p==='exp'){eDate.value=ymd(new Date());renderExp()}
   window.scrollTo(0,0);
 }
 function renderRemind(){
