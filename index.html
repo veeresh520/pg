@@ -611,7 +611,7 @@ function setLang(l){lang=l;localStorage.setItem('bpg_lang',lang);closeLangMenu()
 document.addEventListener('click',e=>{if(!e.target.closest('.langwrap'))closeLangMenu()});
 
 /* ---------- Monthly totals sync (Supabase). Only totals are sent: no names, phones or payment rows. ---------- */
-const SYNC={url:'',key:''};
+const SYNC={url:'https://ehddroicgzcrbedmxznk.supabase.co',key:'sb_publishable_gdxZs3DG5sZoNG7oUonuzw_Hai6VTI4'};
 let syncT=null;
 function scheduleSync(){if(!SYNC.url||!SYNC.key)return;clearTimeout(syncT);syncT=setTimeout(syncTotals,3000)}
 async function syncTotals(){
